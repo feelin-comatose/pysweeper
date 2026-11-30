@@ -184,9 +184,13 @@ restart()
 while alive:
     clock.tick(60)
     if win_condition == 0:
-        screen.blit(font.render("You won!", 1, black), (WIDTH, HEIGHT))
+        # pygame.display.set_caption("You won!")
+        text = font.render("You won!", 1, black)
+        textRect = text.get_rect()
+        screen.blit(text, textRect)
     if game_over == True:
-        pygame.display.set_caption("You lost...")
+        # pygame.display.set_caption("You lost...")
+        screen.blit(font.render("You lost...", 1, black), (WIDTH/2, HEIGHT/2))
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -243,6 +247,8 @@ while alive:
         else:
             i.display(images["closed_tile"])
 
-
+    text = font.render("You won!", 1, black)
+    textRect = text.get_rect()
+    screen.blit(text, textRect)
     pygame.display.flip()
     
