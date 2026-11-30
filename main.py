@@ -4,6 +4,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 WIDTH, HEIGHT = 1000, 1000
 BG_COLOR = (30, 30, 30)
+black = (0, 0, 0)
 
 cols = int(input("Columns: "))
 rows = int(input("Rows: "))
@@ -15,6 +16,7 @@ if mine_target < 0 or mine_target > (cols * rows) - 1:
     sys.exit("Mines must be between 0 and the number of cells")
 
 pygame.init()
+font = pygame.font.Font(None,35)
 screen = pygame.display.set_mode((WIDTH, HEIGHT), HWSURFACE|DOUBLEBUF|RESIZABLE)
 images = {}
 for file in os.listdir("assets"):
@@ -96,8 +98,9 @@ def place_mines(safe_tile):
     for t in tile_list:
         t.minenumber(tile_grid)
 
-def time_elapsed(s):
-    return int(time.process_time() - s)
+def restart_text(state):
+    text = font.render(state, 1, black)
+    return text
 
 def resize_board():
     (win_w, win_h) = pygame.display.get_window_size()
@@ -181,9 +184,9 @@ restart()
 while alive:
     clock.tick(60)
     if win_condition == 0:
-        time_to_beat = time_elapsed(s)
-        print(time_to_beat)
-        pygame.display.set_caption("You won!")
+        screen.blit(font.render("You won!", 1, black), (WIDTH, HEIGHT))
+    if game_over == True:
+        pygame.display.set_caption("You lost...")
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
