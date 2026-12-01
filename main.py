@@ -248,7 +248,7 @@ while alive:
             i.display(images["closed_tile"])
 
     text = font.render("You won!", 1, black)
-    textRect = text.get_rect()
+    textRect = text.get_rect(center=(WIDTH/2, HEIGHT/2))
     screen.blit(text, textRect)
     pygame.display.flip()
     
