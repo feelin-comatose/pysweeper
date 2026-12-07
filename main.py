@@ -5,6 +5,10 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 WIDTH, HEIGHT = 1000, 1000
 BG_COLOR = (30, 30, 30)
 black = (0, 0, 0)
+white = (255, 255, 255)
+red = (255, 0, 0)
+green = (0, 255, 0)
+blue = (0, 0, 255)
 
 cols = int(input("Columns: "))
 rows = int(input("Rows: "))
@@ -16,7 +20,7 @@ if mine_target < 0 or mine_target > (cols * rows) - 1:
     sys.exit("Mines must be between 0 and the number of cells")
 
 pygame.init()
-font = pygame.font.Font(None,35)
+font = pygame.font.Font(None,60)
 screen = pygame.display.set_mode((WIDTH, HEIGHT), HWSURFACE|DOUBLEBUF|RESIZABLE)
 images = {}
 for file in os.listdir("assets"):
@@ -183,14 +187,6 @@ restart()
 
 while alive:
     clock.tick(60)
-    if win_condition == 0:
-        # pygame.display.set_caption("You won!")
-        text = font.render("You won!", 1, black)
-        textRect = text.get_rect()
-        screen.blit(text, textRect)
-    if game_over == True:
-        # pygame.display.set_caption("You lost...")
-        screen.blit(font.render("You lost...", 1, black), (WIDTH/2, HEIGHT/2))
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -246,9 +242,14 @@ while alive:
                 i.display(images[str(i.neighbor_mines)])
         else:
             i.display(images["closed_tile"])
-
-    text = font.render("You won!", 1, black)
-    textRect = text.get_rect(center=(WIDTH/2, HEIGHT/2))
-    screen.blit(text, textRect)
+    if win_condition == 0:
+            pygame.display.set_caption("You Won!")
+            text = font.render("You won!", 1, white)
+            textRect = text.get_rect(center=(WIDTH/2, HEIGHT/2))
+            screen.blit(text, textRect)
+    if game_over == True:
+        pygame.display.set_caption("You lost.")
+        text = font.render("You lost.", 1, red)
+        screen.blit(text, text.get_rect(center=(WIDTH/2, HEIGHT/2)))
     pygame.display.flip()
     
