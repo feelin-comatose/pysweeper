@@ -15,7 +15,7 @@ if mine_target < 0 or mine_target > (cols * rows) - 1:
     sys.exit("Mines must be between 0 and the number of cells")
 
 pygame.init()
-screen = pygame.display.set_mode((WIDTH, HEIGHT), HWSURFACE|DOUBLEBUF|RESIZABLE)
+screen = pygame.display.set_mode((WIDTH, HEIGHT),RESIZABLE)
 images = {}
 for file in os.listdir("assets"):
     if file.endswith(".png"):
