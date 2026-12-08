@@ -245,11 +245,11 @@ while alive:
     if win_condition == 0:
             pygame.display.set_caption("You Won!")
             text = font.render("You won!", 1, white)
-            textRect = text.get_rect(center=(WIDTH/2, HEIGHT/2))
+            textRect = text.get_rect(center=(screen.width, screen.height))
             screen.blit(text, textRect)
     if game_over == True:
         pygame.display.set_caption("You lost.")
         text = font.render("You lost.", 1, red)
-        screen.blit(text, text.get_rect(center=(WIDTH/2, HEIGHT/2)))
+        screen.blit(text, text.get_rect(center=(screen.width, screen.height)))
     pygame.display.flip()
     
