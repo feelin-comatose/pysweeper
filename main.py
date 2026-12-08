@@ -4,6 +4,11 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 WIDTH, HEIGHT = 1000, 1000
 BG_COLOR = (30, 30, 30)
+black = (0, 0, 0)
+white = (255, 255, 255)
+red = (255, 0, 0)
+green = (0, 255, 0)
+blue = (0, 0, 255)
 
 cols = int(input("Columns: "))
 rows = int(input("Rows: "))
@@ -96,8 +101,9 @@ def place_mines(safe_tile):
     for t in tile_list:
         t.minenumber(tile_grid)
 
-def time_elapsed(s):
-    return int(time.process_time() - s)
+def restart_text(state):
+    text = font.render(state, 1, black)
+    return text
 
 def resize_board():
     (win_w, win_h) = pygame.display.get_window_size()
@@ -180,10 +186,6 @@ restart()
 
 while alive:
     clock.tick(60)
-    if win_condition == 0:
-        time_to_beat = time_elapsed(s)
-        print(time_to_beat)
-        pygame.display.set_caption("You won!")
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -239,7 +241,14 @@ while alive:
                 i.display(images[str(i.neighbor_mines)])
         else:
             i.display(images["closed_tile"])
-
-
+    if win_condition == 0:
+            pygame.display.set_caption("You Won!")
+            text = font.render("You won!", 1, white)
+            textRect = text.get_rect(center=(WIDTH/2, HEIGHT/2))
+            screen.blit(text, textRect)
+    if game_over == True:
+        pygame.display.set_caption("You lost.")
+        text = font.render("You lost.", 1, red)
+        screen.blit(text, text.get_rect(center=(WIDTH/2, HEIGHT/2)))
     pygame.display.flip()
     
