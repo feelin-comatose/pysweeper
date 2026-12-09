@@ -9,7 +9,6 @@ white = (255, 255, 255)
 red = (255, 0, 0)
 green = (0, 255, 0)
 blue = (0, 0, 255)
-font = pygame.font.Font(None,60)
 
 cols = int(input("Columns: "))
 rows = int(input("Rows: "))
@@ -21,6 +20,7 @@ if mine_target < 0 or mine_target > (cols * rows) - 1:
     sys.exit("Mines must be between 0 and the number of cells")
 
 pygame.init()
+font = pygame.font.Font(None,60)
 screen = pygame.display.set_mode((WIDTH, HEIGHT),RESIZABLE)
 images = {}
 for file in os.listdir("assets"):
